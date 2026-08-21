@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechPulse - Portal Global de Tecnologia, IA e Automobilismo</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header>
+  <div class="logo">Tech<span>Pulse</span></div>
+  <p>As principais novidades do mundo sobre Tecnologia, Inteligência Artificial e Lançamentos Automotivos</p>
+</header>
+
+<!-- MENU DE NAVEGAÇÃO E ABAS -->
+<nav id="navbar">
+  <button class="nav-btn active" onclick="filterNews('all', this)">Tudo</button>
+  <button class="nav-btn" onclick="filterNews('ia', this)">Inteligência Artificial</button>
+  <button class="nav-btn" onclick="filterNews('carros', this)">Carros & Mobilidade</button>
+  <button class="nav-btn" onclick="filterNews('dev', this)">Programação</button>
+  <button class="nav-btn" onclick="filterNews('mobile', this)">Mobile</button>
+</nav>
+
+<div class="container">
+  
+  <!-- HERO / NOTÍCIA PRINCIPAL EM DESTAQUE -->
+  <section class="hero-card" onclick="openArticle('Nações Unidas e Gigantes Tech estabelecem diretrizes globais para Agentes Autônomos de IA', 'Inteligência Artificial', 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1000&q=80', 'Com a transição dos assistentes virtuais para agentes autônomos capazes de tomar decisões corporativas e programar sistemas complexos, painéis internacionais e governos estão definindo os parâmetros Globais de Segurança para a IA em 2026.<br><br>Empresas como Microsoft, Google e OpenAI alinharam novas camadas de verificação e auditoria de código antes da implantação de frotas agênticas em setores críticos como finanças, medicina e infraestrutura urbana.')">
+    <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1000&q=80" alt="Destaque IA">
+    <div class="hero-content">
+      <span class="tag">Destaque Global</span>
+      <h2>A Era dos Agentes Autônomos de IA revoluciona o mercado tech e ganha regulação mundial</h2>
+      <p>Sistemas que tomam decisões e executam fluxos de trabalho sem intervenção humana ganham regras e impulsionam a produtividade global.</p>
+    </div>
+  </section>
+
+  <div class="main-layout">
+    
+    <!-- FEED DE NOTÍCIAS PRINCIPAL -->
+    <main>
+      <h2 class="section-title">Últimas Notícias e Lançamentos</h2>
+      <div class="news-grid" id="newsGrid">
+
+        <!-- CARROS 1 -->
+        <article class="card" data-category="carros" onclick="openArticle('Novo Fiat Grande Panda chega para substituir o Argo com plataforma global', 'Carros & Mobilidade', 'https://images.unsplash.com/photo-1541348263662-e082662d82da?auto=format&fit=crop&w=600&q=80', 'A Fiat apresenta a nova geração do seu compacto no Brasil e no mundo. Baseado na plataforma Smart Car, o modelo adota design retrofuturista em formato de SUV compacto, opções de motorização híbrida-leve e painel 100% digital com suporte a conectividade e comandos por voz.')">
+          <img src="https://images.unsplash.com/photo-1541348263662-e082662d82da?auto=format&fit=crop&w=600&q=80" alt="Novo Compacto Fiat">
+          <div class="card-body">
+            <span class="tag">Carros & Mobilidade</span>
+            <h3>Novo Fiat Grande Panda chega para revolucionar a categoria dos compactos</h3>
+            <p>Com plataforma global moderna e versão híbrida, o modelo é uma das grandes apostas do ano.</p>
+            <div class="meta-info">
+              <span>Atualizado hoje</span>
+              <span>3 min de leitura</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- IA 1 -->
+        <article class="card" data-category="ia" onclick="openArticle('Processadores Neurais dedicados rodam LLMs pesados direto em Celulares', 'Inteligência Artificial', 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=600&q=80', 'Novos chips móveis integrados contam com NPUs avançadas que permitem rodar modelos de linguagem complexos sem conexão com a internet. A execução local garante respostas em tempo real, economia de dados e total privacidade no processamento de fotos e documentos pessoais.')">
+          <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=600&q=80" alt="Chip IA Mobile">
+          <div class="card-body">
+            <span class="tag" style="background: #8b5cf6;">IA</span>
+            <h3>Chips de IA Local executam modelos de linguagem pesados offline nos smartphones</h3>
+            <p>Tecnologia embutida no hardware garante privacidade total e velocidade sem depender da nuvem.</p>
+            <div class="meta-info">
+              <span>Ontem</span>
+              <span>4 min de leitura</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- CARROS 2 -->
+        <article class="card" data-category="carros" onclick="openArticle('Toyota Yaris Cross e GWM Haval H6 Flex lideram onda de híbridos nacionais', 'Carros & Mobilidade', 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=600&q=80', 'A fabricação nacional de veículos eletrificados deu um grande salto. A Toyota expande a linha com o Yaris Cross Híbrido, enquanto a GWM inicia a produção nacional do Haval H6 Flex. Os dois SUVs focam em alta eficiência energética e custos de manutenção otimizados para o mercado latino-americano.')">
+          <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=600&q=80" alt="SUV Híbrido">
+          <div class="card-body">
+            <span class="tag">Carros & Mobilidade</span>
+            <h3>Onda Híbrida Flex: Toyota Yaris Cross e GWM Haval H6 ganham produção nacional</h3>
+            <p>A eletrificação tropicalizada avança com produção em fábricas brasileiras e menor consumo de combustível.</p>
+            <div class="meta-info">
+              <span>Há 2 dias</span>
+              <span>5 min de leitura</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROGRAMAÇÃO 1 -->
+        <article class="card" data-category="dev" onclick="openArticle('Engenharia de Software em 2026: Programadores viram Arquitetos de Agentes', 'Programação', 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80', 'Com ferramentas de IA gerando mais de 70% das rotinas brutas de código, o papel dos desenvolvedores evoluiu. Hoje, as habilidades mais valorizadas no mercado de TI são a arquitetura de sistemas distribuídos, segurança cibernética e a orquestração de copilotos inteligentes.')">
+          <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80" alt="Código e Desenvolvedor">
+          <div class="card-body">
+            <span class="tag" style="background: #10b981;">Programação</span>
+            <h3>O novo papel do Dev: Programadores focam em Arquitetura enquanto IA escreve o código base</h3>
+            <p>Ferramentas de automação assumem tarefas repetitivas e exigem profissionais focados em negócios e segurança.</p>
+            <div class="meta-info">
+              <span>Há 3 dias</span>
+              <span>4 min de leitura</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- CARROS 3 -->
+        <article class="card" data-category="carros" onclick="openArticle('Honda Prelude retorna como Cupê Esportivo Híbrido de alta performance', 'Carros & Mobilidade', 'https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=600&q=80', 'O lendário nome Prelude está de volta ao mercado global. O novo cupê traz motorização e:HEV híbrida de mais de 200 cv, acerto de suspensão focado em curvas e um interior refinado com telas integradas que combinam nostalgia e alta tecnologia.')">
+          <img src="https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=600&q=80" alt="Carro Esportivo">
+          <div class="card-body">
+            <span class="tag">Carros & Mobilidade</span>
+            <h3>Honda Prelude retorna: Lendário cupê esportivo renasce com motorização híbrida</h3>
+            <p>Design aerodinâmico e conjunto e:HEV unem nostalgia e alta eficiência energética nas pistas e ruas.</p>
+            <div class="meta-info">
+              <span>Há 3 dias</span>
+              <span>4 min de leitura</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- MOBILE 1 -->
+        <article class="card" data-category="mobile" onclick="openArticle('Telas Flexíveis de nova geração eliminam o vinco em celulares dobráveis', 'Mobile', 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=80', 'A mais nova geração de displays dobráveis introduz dobradiças em liga de titânio e painéis de vidro ultrafino reestruturados. A nova tecnologia elimina completamente a marca de dobras no centro da tela e aumenta a resistência a quedas em até 50%.')">
+          <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=80" alt="Smartphone Dobrável">
+          <div class="card-body">
+            <span class="tag" style="background: #f59e0b;">Mobile</span>
+            <h3>Smartphones Dobráveis de 3ª Geração corrigem vincos e ganham ultra durabilidade</h3>
+            <p>Avanços na liga de titânio e vidro flexível ultrafino elevam a experiência dos aparelhos topo de linha.</p>
+            <div class="meta-info">
+              <span>Há 4 dias</span>
+              <span>3 min de leitura</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </main>
+
+    <!-- BARRA LATERAL (SIDEBAR) DE EM ALTA E TENDÊNCIAS -->
+    <aside class="sidebar">
+      <div class="sidebar-box">
+        <h3 class="section-title">🔥 Em Alta no Mundo</h3>
+        
+        <div class="trending-item" onclick="openArticle('BYD lança picape média Mako para disputar o segmento global', 'Automotivo', 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=600&q=80', 'A fabricante chinesa apresenta a nova picape Mako com sistema de propulsão híbrido plug-in e tração integral, mirada em concorrentes tradicionais do setor automotivo.')">
+          <span class="tag" style="background:#e11d48">Lançamento</span>
+          <h4>BYD Mako: Nova picape híbrida chega para balançar o mercado global</h4>
+        </div>
+
+        <div class="trending-item" onclick="openArticle('Baterias de Sódio entram em produção em massa para carros populares', 'Energia & Tech', 'https://images.unsplash.com/photo-1509391365360-2e959784a276?auto=format&fit=crop&w=600&q=80', 'Com custo até 40% menor do que as baterias tradicionais de lítio, as células de sódio começam a equipar veículos elétricos de entrada e sistemas de armazenamento de energia residencial.')">
+          <span class="tag" style="background:#0284c7">Energia</span>
+          <h4>Baterias de Sódio prometem baratear veículos elétricos nos próximos anos</h4>
+        </div>
+
+        <div class="trending-item" onclick="openArticle('Supercomputadores Quânticos atingem estabilidade comercial', 'Tecnologia', 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=600&q=80', 'Avanços no controle de erros térmicos permitem que processadores quânticos auxiliem laboratórios na descoberta de novas vacinas e materiais supercondutores em tempo recorde.')">
+          <span class="tag" style="background:#8b5cf6">Quântica</span>
+          <h4>Computação Quântica avança em simulações químicas e descoberta de remédios</h4>
+        </div>
+
+        <div class="trending-item" onclick="openArticle('SUVs autônomos de Nível 4 ganham permissão em grandes metrópoles', 'Mobilidade', 'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=600&q=80', 'Testes sem motorista de segurança ganham luz verde em capitais da Europa e Ásia, registrando queda de acidentes graças aos sensores LiDAR integrados a redes neurais.')">
+          <span class="tag" style="background:#10b981">Autônomos</span>
+          <h4>Veículos 100% autônomos avançam nos testes em trânsito urbano denso</h4>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+</div>
+
+<!-- MODAL PARA LEITURA DA NOTÍCIA COMPLETA -->
+<div id="newsModal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeModal()">&times;</span>
+    <span id="modalTag" class="tag"></span>
+    <h2 id="modalTitle" style="font-size: 1.8rem; margin: 0.8rem 0 1rem; line-height: 1.3;"></h2>
+    <img id="modalImg" class="modal-img" src="" alt="Notícia Detalhada">
+    <div id="modalBody" class="modal-text"></div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 TechPulse - Portal Global de Notícias de Tecnologia, IA e Automobilismo</p>
+</footer>
+
+<!-- SCRIPT DE INTERATIVIDADE -->
+<script>
+  // Função para filtrar as notícias pelas abas do menu
+  function filterNews(category, btn) {
+    const cards = document.querySelectorAll('.card');
+    const buttons = document.querySelectorAll('.nav-btn');
+
+    // Atualiza o estado ativo dos botões
+    buttons.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    // Oculta ou exibe os cartões conforme a categoria
+    cards.forEach(card => {
+      if (category === 'all' || card.dataset.category === category) {
+        card.style.display = 'flex';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  // Função para abrir a notícia em modal (pop-up)
+  function openArticle(title, category, img, content) {
+    document.getElementById('modalTitle').innerText = title;
+    document.getElementById('modalTag').innerText = category;
+    document.getElementById('modalImg').src = img;
+    document.getElementById('modalBody').innerHTML = content;
+    document.getElementById('newsModal').style.display = 'block';
+    document.body.style.overflow = 'hidden'; // Evita a rolagem do fundo
+  }
+
+  // Função para fechar a janela do modal
+  function closeModal() {
+    document.getElementById('newsModal').style.display = 'none';
+    document.body.style.overflow = 'auto'; // Restaura a rolagem da página
+  }
+
+  // Fechar o modal caso o usuário clique fora dele
+  window.onclick = function(event) {
+    const modal = document.getElementById('newsModal');
+    if (event.target === modal) {
+      closeModal();
+    }
+  }
+</script>
+
+</body>
+</html>
